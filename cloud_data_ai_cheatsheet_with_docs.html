@@ -655,6 +655,326 @@
             ]
           }
         ]
+      },
+
+      stackit: {
+        id: "stackit",
+        name: "STACKIT (Schwarz Group)",
+        color: "text-yellow-500",
+        border: "border-yellow-500/30",
+        bgLight: "bg-yellow-500/10",
+        tagColor: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20",
+        icon: "server",
+        summary: "German sovereign cloud platform operated by the Schwarz Group (Lidl/Kaufland), offering GDPR-native IaaS, managed Kubernetes, and EU-hosted AI model serving for regulated European workloads.",
+        categories: [
+          {
+            name: "Core Cloud & Compute",
+            id: "stackit-core",
+            products: [
+              {
+                name: "STACKIT Compute Engine",
+                category: "Infrastructure as a Service",
+                docUrl: "https://www.stackit.de/en/product/compute-engine/",
+                purpose: "Virtual machine hosting on STACKIT's own German data centers, built for workloads with strict data-sovereignty and GDPR requirements.",
+                features: ["Data residency fully within German/EU data centers", "Flexible flavors billed per minute with no hyperscaler egress lock-in", "Integrated with STACKIT's native Load Balancer and Network Area (SNA)"],
+                whenToUse: "Regulated industries (finance, public sector, retail) needing EU-sovereign compute outside US hyperscaler jurisdiction."
+              },
+              {
+                name: "STACKIT Kubernetes Engine (SKE)",
+                category: "Container Orchestration",
+                docUrl: "https://www.stackit.de/en/product/stackit-kubernetes-engine/",
+                purpose: "Managed Kubernetes control plane with automated upgrades, node pool scaling, and native STACKIT networking integration.",
+                features: ["Fully managed control plane at no additional charge", "Multiple node pools with autoscaling per workload profile", "Native CSI driver for STACKIT Object Storage and Block Storage"],
+                whenToUse: "Cloud-native containerized workloads that must stay within German/EU jurisdiction while retaining standard Kubernetes tooling."
+              }
+            ]
+          },
+          {
+            name: "Data & Sovereign AI",
+            id: "stackit-data-ai",
+            products: [
+              {
+                name: "STACKIT Object Storage & DataServices",
+                category: "Storage & Managed Databases",
+                docUrl: "https://www.stackit.de/en/product/object-storage/",
+                purpose: "S3-compatible object storage plus managed PostgreSQL, MongoDB, and Redis DataServices operated entirely within STACKIT's own infrastructure.",
+                features: ["S3-API compatible object storage with EU-only replication", "Managed DataServices for Postgres, MongoDB, Redis, and OpenSearch", "No data transfer to non-EU jurisdictions by design"],
+                whenToUse: "Data lakes, backups, and transactional databases that must remain under German/EU data protection law."
+              },
+              {
+                name: "STACKIT AI Model Serving",
+                category: "Generative AI",
+                docUrl: "https://www.stackit.de/en/product/stackit-ai-model-serving/",
+                purpose: "Managed inference endpoints for open-weight LLMs (Llama, Mistral) hosted entirely on STACKIT's sovereign European infrastructure.",
+                features: ["Open-weight model hosting without sending data to US-based AI vendors", "Pay-per-use inference API compatible with common LLM client libraries", "Deployed on STACKIT-owned GPU infrastructure inside Germany"],
+                whenToUse: "Enterprises requiring generative AI capability with a hard requirement for EU-only data processing and model hosting."
+              }
+            ]
+          }
+        ]
+      },
+
+      ionos: {
+        id: "ionos",
+        name: "IONOS Cloud",
+        color: "text-cyan-500",
+        border: "border-cyan-500/30",
+        bgLight: "bg-cyan-500/10",
+        tagColor: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
+        icon: "globe",
+        summary: "Europe's largest privately-held hosting and cloud provider, offering IaaS, managed Kubernetes, and an EU-sovereign AI Model Hub as a GDPR-first alternative to US hyperscalers.",
+        categories: [
+          {
+            name: "Core Infrastructure",
+            id: "ionos-core",
+            products: [
+              {
+                name: "IONOS Cloud Compute Engine",
+                category: "Infrastructure as a Service",
+                docUrl: "https://cloud.ionos.com/compute/virtual-machines",
+                purpose: "On-demand virtual data center with customizable vCPU/RAM/storage combinations billed per-minute across EU and US data centers.",
+                features: ["Flexible virtual data center (VDC) model with private networking", "Per-minute billing with no long-term commitment", "Data centers across Germany, France, Spain, UK, and the US"],
+                whenToUse: "General-purpose VM hosting for European businesses wanting predictable pricing and EU data center choice."
+              },
+              {
+                name: "IONOS Managed Kubernetes",
+                category: "Container Orchestration",
+                docUrl: "https://cloud.ionos.com/managed/kubernetes",
+                purpose: "Fully managed Kubernetes clusters with automated patching, integrated load balancing, and native IONOS storage/network drivers.",
+                features: ["Managed control plane with automatic version upgrades", "Auto-scaling node pools across multiple EU regions", "Integrated with IONOS Network Load Balancer and NFS/Block Storage"],
+                whenToUse: "Teams migrating containerized workloads to a European provider without managing Kubernetes control-plane operations."
+              }
+            ]
+          },
+          {
+            name: "Data & Sovereign AI",
+            id: "ionos-data-ai",
+            products: [
+              {
+                name: "IONOS Cloud Object Storage",
+                category: "Object Storage",
+                docUrl: "https://cloud.ionos.com/storage/object-storage",
+                purpose: "S3-compatible object storage for backups, static assets, and data lake workloads hosted in IONOS's own EU data centers.",
+                features: ["S3-compatible API for drop-in tooling compatibility", "Configurable EU-only or multi-region replication", "Lifecycle rules and versioning for cost-optimized retention"],
+                whenToUse: "Backup targets, static website hosting, and data lake storage requiring EU data residency."
+              },
+              {
+                name: "IONOS AI Model Hub",
+                category: "Generative AI",
+                docUrl: "https://cloud.ionos.com/ai-model-hub",
+                purpose: "Managed API access to open-weight and commercial LLMs, hosted and processed entirely within IONOS's European infrastructure.",
+                features: ["Access to Llama, Mistral, and other open-weight models via a unified API", "Data processed exclusively in EU data centers under GDPR", "Pay-as-you-go token pricing without hyperscaler lock-in"],
+                whenToUse: "Building GDPR-compliant generative AI features where model inference cannot leave EU jurisdiction."
+              }
+            ]
+          }
+        ]
+      },
+
+      stackable: {
+        id: "stackable",
+        name: "Stackable Data Platform",
+        color: "text-teal-500",
+        border: "border-teal-500/30",
+        bgLight: "bg-teal-500/10",
+        tagColor: "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
+        icon: "layers-3",
+        summary: "Open-source, Kubernetes-native data platform bundling curated Apache Software Foundation operators (Kafka, Spark, Trino, Druid, NiFi, Superset) into a unified, vendor-neutral stack.",
+        categories: [
+          {
+            name: "Kubernetes-Native Data Platform",
+            id: "stackable-platform",
+            products: [
+              {
+                name: "Stackable Data Platform (SDP)",
+                category: "Data Platform Distribution",
+                docUrl: "https://docs.stackable.tech/home/stable/",
+                purpose: "A curated, tested bundle of open-source Kubernetes operators for the full data stack — ingestion, streaming, processing, query, and visualization — deployed and managed via Kubernetes CRDs.",
+                features: ["Declarative CRD-based deployment for every component of the data stack", "No vendor lock-in: 100% Apache-licensed open source under the hood", "Unified authentication (LDAP/OIDC) and TLS across all bundled operators"],
+                whenToUse: "Organizations wanting a self-hosted, open-source alternative to managed cloud data platforms while retaining Kubernetes-native operations."
+              },
+              {
+                name: "Stackable Operators (Kafka, Trino, Spark, Druid, NiFi)",
+                category: "Individual Apache Operators",
+                docUrl: "https://stackable.tech/en/platform/",
+                purpose: "Independently installable Kubernetes operators for individual Apache Software Foundation projects, each production-hardened and independently versioned.",
+                features: ["Each operator manages lifecycle, scaling, and upgrades for its Apache project", "Mix-and-match operators without adopting the full platform", "Consistent operational model (logging, monitoring, secrets) across all operators"],
+                whenToUse: "Teams that already run parts of the Apache data stack on Kubernetes and want a single operator to manage lifecycle and scaling."
+              }
+            ]
+          }
+        ]
+      },
+
+      opensource: {
+        id: "opensource",
+        name: "Open-Source Data & AI Stack",
+        color: "text-emerald-500",
+        border: "border-emerald-500/30",
+        bgLight: "bg-emerald-500/10",
+        tagColor: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+        icon: "git-branch",
+        summary: "Vendor-neutral, community-governed building blocks — orchestration, storage formats, and LLM tooling — that underpin most managed cloud data and AI products and enable fully self-hosted architectures.",
+        categories: [
+          {
+            name: "Orchestration & Compute",
+            id: "oss-compute",
+            products: [
+              {
+                name: "Kubernetes",
+                category: "Container Orchestration",
+                docUrl: "https://kubernetes.io/docs/home/",
+                purpose: "The de facto standard for automating deployment, scaling, and operations of containerized workloads, underpinning nearly every managed cloud offering above.",
+                features: ["Declarative desired-state reconciliation via controllers", "Vast ecosystem of operators, CRDs, and the CNCF landscape", "Runs identically on-prem, in any cloud, or at the edge"],
+                whenToUse: "Any self-managed or portable containerized workload where cloud-agnostic infrastructure is a requirement."
+              },
+              {
+                name: "Apache Spark",
+                category: "Distributed Data Processing",
+                docUrl: "https://spark.apache.org/docs/latest/",
+                purpose: "Unified engine for large-scale batch ETL, streaming, SQL, and ML workloads, underlying Databricks, EMR, Fabric, and Dataproc.",
+                features: ["In-memory DAG execution far faster than classic MapReduce", "Unified batch and structured streaming APIs", "Native connectors for virtually every storage and table format"],
+                whenToUse: "Large-scale distributed ETL and feature engineering when you want engine-level control outside a managed vendor runtime."
+              }
+            ]
+          },
+          {
+            name: "Storage & Table Formats",
+            id: "oss-storage",
+            products: [
+              {
+                name: "MinIO",
+                category: "Object Storage",
+                docUrl: "https://min.io/docs/minio/linux/index.html",
+                purpose: "S3-API-compatible, self-hosted object storage server for building on-prem or air-gapped data lakes without cloud provider dependency.",
+                features: ["Drop-in S3 API compatibility with existing tooling", "Erasure-coded distributed mode for durability across nodes", "Runs on commodity hardware, bare metal, or Kubernetes"],
+                whenToUse: "Air-gapped, on-prem, or cost-sensitive object storage that needs S3 API compatibility without a cloud subscription."
+              },
+              {
+                name: "Apache Iceberg",
+                category: "Open Table Format",
+                docUrl: "https://iceberg.apache.org/docs/latest/",
+                purpose: "Open table format bringing ACID transactions, schema evolution, and time travel to data lakes, readable by nearly every modern query engine.",
+                features: ["Engine-agnostic: queryable from Spark, Trino, Snowflake, Dremio, BigQuery, and Databricks", "Hidden partitioning and safe schema evolution without rewrites", "Snapshot isolation with time travel and rollback"],
+                whenToUse: "Building a vendor-neutral lakehouse table layer that avoids lock-in to any single query engine or cloud."
+              }
+            ]
+          },
+          {
+            name: "LLM & AI Tooling",
+            id: "oss-ai",
+            products: [
+              {
+                name: "Hugging Face Transformers",
+                category: "Model Library",
+                docUrl: "https://huggingface.co/docs/transformers/index",
+                purpose: "The standard open-source library and model hub for downloading, fine-tuning, and running open-weight transformer models.",
+                features: ["Unified API across thousands of pretrained models", "Native integration with PyTorch, TensorFlow, and JAX", "Hugging Face Hub for versioned model and dataset sharing"],
+                whenToUse: "Fine-tuning or self-hosting open-weight models (Llama, Mistral, Qwen) outside a managed AI platform."
+              },
+              {
+                name: "vLLM",
+                category: "Inference Serving Engine",
+                docUrl: "https://docs.vllm.ai/en/latest/",
+                purpose: "High-throughput, memory-efficient inference server for open-weight LLMs, using PagedAttention for optimized GPU memory usage.",
+                features: ["PagedAttention delivers significantly higher throughput than naive serving", "OpenAI-compatible API server for drop-in client compatibility", "Continuous batching and tensor-parallel multi-GPU serving"],
+                whenToUse: "Self-hosting open-weight LLM inference at scale on your own GPU infrastructure instead of a managed API."
+              }
+            ]
+          }
+        ]
+      },
+
+      redhat: {
+        id: "redhat",
+        name: "Red Hat (OpenShift & AI)",
+        color: "text-rose-600",
+        border: "border-rose-600/30",
+        bgLight: "bg-rose-600/10",
+        tagColor: "bg-rose-600/10 text-rose-600 dark:text-rose-400 border-rose-600/20",
+        icon: "hexagon",
+        summary: "Enterprise open-source software vendor providing the hybrid-cloud Kubernetes standard (OpenShift), IT automation (Ansible), and an enterprise MLOps/LLM platform (OpenShift AI) with commercial support.",
+        categories: [
+          {
+            name: "Enterprise Hybrid-Cloud Platform",
+            id: "redhat-platform",
+            products: [
+              {
+                name: "Red Hat OpenShift",
+                category: "Enterprise Kubernetes",
+                docUrl: "https://docs.openshift.com/",
+                purpose: "Enterprise Kubernetes distribution adding integrated CI/CD, developer tooling, security policy, and commercial support on top of upstream Kubernetes.",
+                features: ["Consistent platform across on-prem, bare metal, and every major public cloud", "Built-in CI/CD pipelines, service mesh, and image registry", "Security-hardened defaults (SELinux, restricted SCCs) out of the box"],
+                whenToUse: "Regulated enterprises needing a supported, hybrid/multi-cloud portable Kubernetes platform with a single vendor support contract."
+              },
+              {
+                name: "Red Hat Ansible Automation Platform",
+                category: "IT Automation",
+                docUrl: "https://docs.ansible.com/",
+                purpose: "Agentless automation platform for configuration management, application deployment, and infrastructure orchestration across hybrid environments.",
+                features: ["Agentless YAML playbooks executed over SSH/WinRM", "Automation Hub with certified, reusable content collections", "Event-Driven Ansible for automated incident remediation"],
+                whenToUse: "Standardizing configuration management and deployment automation across mixed cloud, on-prem, and network infrastructure."
+              }
+            ]
+          },
+          {
+            name: "Red Hat AI",
+            id: "redhat-ai",
+            products: [
+              {
+                name: "Red Hat OpenShift AI",
+                category: "Enterprise MLOps Platform",
+                docUrl: "https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai",
+                purpose: "Kubernetes-native MLOps platform for building, training, serving, and monitoring predictive and generative AI models on OpenShift.",
+                features: ["Integrated model serving (KServe) with GPU autoscaling", "Distributed training and pipeline orchestration via Kubeflow-based tooling", "Model registry and drift monitoring built on OpenShift's security model"],
+                whenToUse: "Enterprises standardized on OpenShift that want an integrated, supported MLOps layer instead of a separate cloud AI platform."
+              },
+              {
+                name: "InstructLab & RHEL AI",
+                category: "Open Model Fine-Tuning",
+                docUrl: "https://www.redhat.com/en/topics/ai/what-is-instructlab",
+                purpose: "Community-driven methodology and bootable RHEL image for incrementally fine-tuning open-weight LLMs (Granite) using taxonomy-based skill contributions.",
+                features: ["Taxonomy-driven skill/knowledge contributions instead of full retraining", "RHEL AI ships InstructLab, PyTorch, and Granite models in one bootable image", "Runs on-prem, air-gapped, or in any cloud with GPU access"],
+                whenToUse: "Organizations wanting to incrementally customize open-weight models on-prem without a full retraining pipeline."
+              }
+            ]
+          }
+        ]
+      },
+
+      dremio: {
+        id: "dremio",
+        name: "Dremio Lakehouse Platform",
+        color: "text-violet-500",
+        border: "border-violet-500/30",
+        bgLight: "bg-violet-500/10",
+        tagColor: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
+        icon: "search",
+        summary: "Self-service SQL lakehouse query platform providing fast, governed access to data in Apache Iceberg and other open table formats without copying data into a proprietary warehouse.",
+        categories: [
+          {
+            name: "Lakehouse Query & Catalog",
+            id: "dremio-lakehouse",
+            products: [
+              {
+                name: "Dremio Sonar",
+                category: "Lakehouse Query Engine",
+                docUrl: "https://docs.dremio.com/current/",
+                purpose: "High-performance SQL query engine that runs directly against data lake storage (S3, ADLS, HDFS) in open formats, with Apache Arrow-based columnar execution and query result caching (Reflections).",
+                features: ["Reflections: materialized, auto-maintained accelerations transparent to end queries", "Federated querying across lakes, warehouses, and RDBMS without ETL", "Apache Arrow in-memory columnar execution for low-latency BI"],
+                whenToUse: "Self-service BI and ad-hoc SQL directly on lake storage when avoiding vendor warehouse lock-in and data duplication is a priority."
+              },
+              {
+                name: "Dremio Arctic (Nessie Catalog)",
+                category: "Data Lakehouse Catalog",
+                docUrl: "https://projectnessie.org/",
+                purpose: "Git-like transactional catalog for Apache Iceberg tables, enabling branching, tagging, and multi-table commits across the lakehouse.",
+                features: ["Git-style branch/merge semantics for entire sets of Iceberg tables", "Multi-engine catalog compatible with Spark, Flink, Trino, and Dremio", "Zero-copy environment isolation for dev/test/prod data branches"],
+                whenToUse: "Teams needing Git-like version control and safe experimentation across shared Iceberg lakehouse tables."
+              }
+            ]
+          }
+        ]
       }
     };
 
@@ -866,7 +1186,7 @@
         <div>
           <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-600 text-white">Global Search Mode</span>
           <h2 class="text-xl font-black tracking-tight text-gray-900 dark:text-white mt-1">Cross-Platform Results</h2>
-          <p class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">Matching components across AWS, Databricks, Azure, GCP, Snowflake, and Anthropic.</p>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">Matching components across all connected cloud, data platform, open-source, and AI ecosystems.</p>
         </div>
       `;
 
