@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud, Data & AI/ML Architecture Cheatsheet</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              aws: '#FF9900',
+              azure: '#0078D4',
+              gcp: '#4285F4',
+              databricks: '#FF3621',
+              snowflake: '#29B5E8',
+              anthropic: '#D97706'
+            },
+            darkBg: '#0b0f19',
+            darkCard: '#111827',
+            darkBorder: '#1f2937'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4b5563;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-darkBg text-gray-900 dark:text-gray-100 min-h-screen flex flex-col antialiased transition-colors duration-200">
+
+  <!-- ================= TOP APP BAR ================= -->
+  <header class="sticky top-0 z-40 w-full border-b border-gray-200 dark:border-darkBorder bg-white/80 dark:bg-darkBg/80 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 lg:hidden focus:outline-none">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight leading-none">Cloud & AI Hub</h1>
+            <span class="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Multi-Cloud & GenAI Architecture Directory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="flex-1 max-w-xl relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+        <input 
+          type="text" 
+          id="global-search" 
+          placeholder="Filter products, features, use cases across providers (Press '/' to focus)..." 
+          class="w-full bg-gray-100 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-gray-400"
+        />
+        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="p-2 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors" title="Toggle Dark/Light Mode">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN LAYOUT CONTAINER ================= -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex gap-8 py-6">
+    
+    <!-- ================= SIDEBAR NAVIGATION ================= -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-darkBg border-r border-gray-200 dark:border-darkBorder p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:w-64 lg:p-0 lg:border-0 transition-transform duration-300 ease-in-out flex flex-col justify-between shrink-0">
+      
+      <div class="space-y-6 overflow-y-auto max-h-[calc(100vh-6rem)] pr-2">
+        <!-- Ecosystem Selector -->
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 block">Providers</span>
+          <nav class="space-y-1" id="provider-nav">
+            <!-- Populated via JS -->
+          </nav>
+        </div>
+
+        <!-- In-Page Category Links -->
+        <div id="category-anchors-container">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 block">Categories</span>
+          <div id="category-anchors" class="space-y-1 pl-1 border-l-2 border-gray-200 dark:border-gray-800">
+            <!-- Populated per Active Tab -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Footer in Sidebar -->
+      <div class="pt-4 border-t border-gray-200 dark:border-darkBorder text-xs text-gray-500 flex items-center justify-between">
+        <span id="product-count-badge">Displaying: All</span>
+        <span class="text-[10px] bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-400 font-semibold px-2 py-0.5 rounded-full">v2026.1</span>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+
+    <!-- ================= CONTENT AREA ================= -->
+    <main class="flex-1 min-w-0">
+      
+      <!-- Current Provider Header Banner -->
+      <div id="provider-banner" class="mb-8 p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Global Filter Search Active Notice -->
+      <div id="search-feedback" class="hidden mb-6 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm flex items-center justify-between">
+        <span class="text-indigo-900 dark:text-indigo-200" id="search-feedback-text">Filtering across all platforms...</span>
+        <button id="reset-filter-btn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Reset View</button>
+      </div>
+
+      <!-- Dynamic Cards Container -->
+      <div id="products-container" class="space-y-10">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- No Results Container -->
+      <div id="no-results" class="hidden text-center py-20">
+        <div class="w-14 h-14 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-gray-400">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-base font-bold text-gray-800 dark:text-gray-200">No architecture components found</h3>
+        <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">Try refining your keyword or searching across a different capability category.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= JAVASCRIPT DATA & LOGIC ================= -->
+  <script>
+    const DATA = {
+      aws: {
+        id: "aws",
+        name: "Amazon Web Services (AWS)",
+        color: "text-amber-500",
+        border: "border-amber-500/30",
+        bgLight: "bg-amber-500/10",
+        tagColor: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+        icon: "cloud",
+        summary: "The pioneer hyperscale cloud ecosystem delivering foundational IaaS, PaaS, managed analytics engines, and enterprise generative AI hubs like Bedrock & SageMaker.",
+        categories: [
+          {
+            name: "Compute & Serverless",
+            id: "aws-compute",
+            products: [
+              {
+                name: "Amazon EC2 & Graviton",
+                category: "Compute",
+                docUrl: "https://docs.aws.amazon.com/ec2/",
+                purpose: "Scalable compute capacity in the cloud with custom ARM-based Graviton silicon offering industry-leading price-performance.",
+                features: ["500+ instance types tailored for compute, memory, storage & GPU", "Graviton4 delivers up to 30% better performance than Graviton3", "Auto Scaling groups with Spot instance fleet management"],
+                whenToUse: "Monolithic lift-and-shift, HPC workloads, custom container hosts, or applications requiring deep kernel-level tuning."
+              },
+              {
+                name: "AWS Lambda & Fargate",
+                category: "Serverless & Containers",
+                docUrl: "https://docs.aws.amazon.com/lambda/",
+                purpose: "Event-driven, zero-management compute engine (Lambda) and serverless execution layer for ECS/EKS containers (Fargate).",
+                features: ["Microsecond billing with sub-second scaling", "Zero cluster provisioning or EC2 patch management", "Native event integrations with 200+ AWS services"],
+                whenToUse: "Modern microservices, asynchronous event pipelines, real-time file processing, and webhook listeners."
+              }
+            ]
+          },
+          {
+            name: "Storage & Networking",
+            id: "aws-storage-net",
+            products: [
+              {
+                name: "Amazon S3 & S3 Express One Zone",
+                category: "Object Storage",
+                docUrl: "https://docs.aws.amazon.com/s3/",
+                purpose: "Industry-standard durable object storage with dedicated single-digit millisecond latency storage classes for high-speed data access.",
+                features: ["99.999999999% (11 9s) data durability", "S3 Express One Zone delivers 10x faster access speeds for AI/ML training", "Integrated Lifecycle policies, Intelligent-Tiering, and Object Lock"],
+                whenToUse: "Data lake foundational storage, AI model artifact stores, backup repositories, and static media hosting."
+              },
+              {
+                name: "Amazon VPC & PrivateLink",
+                category: "Networking & Security",
+                docUrl: "https://docs.aws.amazon.com/vpc/",
+                purpose: "Isolated private software-defined virtual networks with secure, private connectivity to AWS and SaaS services without internet traversals.",
+                features: ["Subnet topology segregation (Public, Private, Isolated)", "PrivateLink secures API traffic over private AWS backbone", "Network Access Control Lists (NACLs) + Security Groups layer-4 filtering"],
+                whenToUse: "Mission-critical enterprise network isolation, hybrid-cloud direct routing, and strict compliance boundaries."
+              }
+            ]
+          },
+          {
+            name: "Databases & Analytics",
+            id: "aws-db-analytics",
+            products: [
+              {
+                name: "Amazon Aurora & DynamoDB",
+                category: "Relational & NoSQL",
+                docUrl: "https://docs.aws.amazon.com/rds/aurora/",
+                purpose: "High-performance MySQL/PostgreSQL-compatible relational DB (Aurora) and single-digit millisecond NoSQL database (DynamoDB).",
+                features: ["Aurora Serverless v2 auto-scales DB instances instantly", "DynamoDB global tables with active-active multi-region replication", "Distributed storage decoupled from compute"],
+                whenToUse: "Aurora for transactional enterprise OLTP applications; DynamoDB for hyper-scale real-time low latency key-value workloads."
+              },
+              {
+                name: "Amazon Redshift & EMR",
+                category: "Data Warehousing & Big Data",
+                docUrl: "https://docs.aws.amazon.com/redshift/",
+                purpose: "Serverless cloud data warehouse (Redshift) and managed Spark/Flink/Presto big data processing framework (EMR).",
+                features: ["Redshift Serverless & Redshift Spectrum for direct S3 querying", "EMR on EKS for cost-effective distributed big data clusters", "Native Lake Formation governance integration"],
+                whenToUse: "Large scale SQL analytics, BI acceleration (Redshift), and massive batch ETL transformations across petabytes of telemetry (EMR)."
+              }
+            ]
+          },
+          {
+            name: "AI & Machine Learning",
+            id: "aws-aiml",
+            products: [
+              {
+                name: "Amazon Bedrock",
+                category: "Generative AI",
+                docUrl: "https://docs.aws.amazon.com/bedrock/",
+                purpose: "Fully managed serverless platform providing unified API access to leading foundation models with enterprise guardrails.",
+                features: ["Bedrock Knowledge Bases for turnkey managed RAG", "Bedrock Agents for multi-step workflow orchestration", "Model Evaluation and Guardrails for PII/safety filtering without data logging"],
+                whenToUse: "Building enterprise generative AI applications, enterprise RAG, and AI agent automation without managing GPU clusters."
+              },
+              {
+                name: "Amazon SageMaker Studio",
+                category: "MLOps Platform",
+                docUrl: "https://docs.aws.amazon.com/sagemaker/",
+                purpose: "End-to-end platform for building, training, fine-tuning, and deploying custom ML models at scale on managed accelerated hardware.",
+                features: ["SageMaker HyperPod for resilient distributed LLM pre-training", "Built-in Feature Store, Model Registry, and Pipelines for MLOps", "Multi-model and asynchronous endpoints for optimized inference"],
+                whenToUse: "Data science teams building custom PyTorch/TensorFlow models, fine-tuning open-weights models, or needing end-to-end MLOps automation."
+              }
+            ]
+          }
+        ]
+      },
+
+      databricks: {
+        id: "databricks",
+        name: "Databricks Lakehouse Platform",
+        color: "text-red-500",
+        border: "border-red-500/30",
+        bgLight: "bg-red-500/10",
+        tagColor: "bg-red-500/10 text-red-500 border-red-500/20",
+        icon: "flame",
+        summary: "The unified Data and AI company pioneering the Data Lakehouse architecture, multi-cloud data governance with Unity Catalog, and compound AI systems.",
+        categories: [
+          {
+            name: "Data Lakehouse Foundation",
+            id: "db-lakehouse",
+            products: [
+              {
+                name: "Delta Lake & UniForm",
+                category: "Storage Layer",
+                docUrl: "https://docs.delta.io/",
+                purpose: "Open-source storage framework enabling ACID transactions, scalable metadata handling, and unified streaming and batch processing on object storage.",
+                features: ["Universal Format (UniForm) allows reading Delta as Apache Iceberg and Hudi", "Time travel (data versioning) and automated file compaction", "Liquid Clustering for dynamically optimized read/write performance"],
+                whenToUse: "Primary tabular storage standard for unified data engineering, BI, and ML pipelines across S3, ADLS, or GCS."
+              },
+              {
+                name: "Unity Catalog",
+                category: "Unified Governance",
+                docUrl: "https://docs.databricks.com/data-governance/unity-catalog/",
+                purpose: "Universal governance and data discovery solution for files, tables, volumes, AI models, and dashboards across any cloud.",
+                features: ["Centralized cross-workspace and cross-cloud access control", "Automated column-level and row-level data lineage", "Delta Sharing protocol for secure cross-organization data exchange without replication"],
+                whenToUse: "Multi-cloud data cataloging, centralized RBAC/ABAC compliance, and enterprise data asset federation."
+              }
+            ]
+          },
+          {
+            name: "Data Warehousing & Pipelines",
+            id: "db-analytics",
+            products: [
+              {
+                name: "Databricks SQL & Photon Engine",
+                category: "Data Warehousing",
+                docUrl: "https://docs.databricks.com/sql/",
+                purpose: "Serverless data warehouse running atop the lakehouse, powered by the C++ vectorized Photon query execution engine.",
+                features: ["Photon engine delivers world-class price/performance for SQL workloads", "Serverless instant startup with auto-scaling compute pools", "Built-in visualization dashboards and native BI connector integration"],
+                whenToUse: "Fast SQL reporting, ad-hoc analytics, and direct business intelligence directly on the data lake."
+              },
+              {
+                name: "Delta Live Tables (DLT)",
+                category: "Data Engineering",
+                docUrl: "https://docs.databricks.com/delta-live-tables/",
+                purpose: "Declarative ETL framework for building high-reliability, automated, and testable data processing pipelines.",
+                features: ["Declarative pipeline definitions using SQL or Python", "Built-in data quality expectations and validation tracking", "Automatic lineage capture and micro-batch stream execution"],
+                whenToUse: "Production-grade Medallion architecture (Bronze -> Silver -> Gold) data transformation and real-time streaming."
+              }
+            ]
+          },
+          {
+            name: "AI & Machine Learning",
+            id: "db-ai",
+            products: [
+              {
+                name: "Mosaic AI & Model Serving",
+                category: "Generative AI",
+                docUrl: "https://docs.databricks.com/generative-ai/",
+                purpose: "Comprehensive suite for training, fine-tuning, evaluating, and serving generative AI models and RAG applications securely.",
+                features: ["Mosaic AI Vector Search with integrated Delta Sync", "Evaluation harness for LLM performance & hallucination grading", "Serverless GPU endpoints with auto-scaling down to zero"],
+                whenToUse: "Enterprise Compound AI systems, production RAG pipelines, and proprietary model fine-tuning integrated with corporate Lakehouse data."
+              },
+              {
+                name: "Managed MLflow 2.x / 3.x",
+                category: "MLOps",
+                docUrl: "https://docs.databricks.com/mlflow/",
+                purpose: "Open-source MLOps standard for experiment tracking, model registry, deployment, and LLM prompt engineering lifecycle.",
+                features: ["Autologging for all major deep learning frameworks", "MLflow Tracing for step-by-step LLM chain debugging", "Artifact tracking directly tied to Unity Catalog governance"],
+                whenToUse: "Tracking ML parameters, metrics, artifact lineage, and governing production model lifecycles."
+              }
+            ]
+          }
+        ]
+      },
+
+      azure: {
+        id: "azure",
+        name: "Microsoft Azure & Microsoft Fabric",
+        color: "text-sky-500",
+        border: "border-sky-500/30",
+        bgLight: "bg-sky-500/10",
+        tagColor: "bg-sky-500/10 text-sky-500 border-sky-500/20",
+        icon: "boxes",
+        summary: "Enterprise cloud powerhouse offering deep Windows/Active Directory integrations, dedicated OpenAI infrastructure, and Microsoft Fabric's all-in-one SaaS lakehouse analytics.",
+        categories: [
+          {
+            name: "Core Cloud & Compute",
+            id: "azure-core",
+            products: [
+              {
+                name: "Azure Kubernetes Service (AKS)",
+                category: "Container Orchestration",
+                docUrl: "https://learn.microsoft.com/en-us/azure/aks/",
+                purpose: "Managed Kubernetes service with deep Microsoft Entra ID integration, fleet management, and automated node maintenance.",
+                features: ["Automated upgrades and self-healing worker nodes", "KEDA (Kubernetes Event-driven Autoscaling) pre-integrated", "Azure CNI for native high-speed VNet IP address allocation"],
+                whenToUse: "Enterprise microservices, mission-critical containerized apps, and multi-tenant SaaS backend systems."
+              },
+              {
+                name: "Azure Cosmos DB",
+                category: "Distributed NoSQL",
+                docUrl: "https://learn.microsoft.com/en-us/azure/cosmos-db/",
+                purpose: "Globally distributed, multi-model database service offering single-digit millisecond latency SLAs at any scale.",
+                features: ["Turnkey multi-region data replication with 5 tunable consistency models", "Multi-API support (MongoDB, Cassandra, Gremlin, PostgreSQL, SQL)", "Integrated Vector Database capabilities for AI search"],
+                whenToUse: "Global retail platforms, IoT telemetry ingestion, and session store applications needing deterministic high-throughput."
+              }
+            ]
+          },
+          {
+            name: "Microsoft Fabric Workloads",
+            id: "azure-fabric",
+            products: [
+              {
+                name: "Fabric OneLake & Shortcuts",
+                category: "SaaS Lakehouse",
+                docUrl: "https://learn.microsoft.com/en-us/fabric/onelake/",
+                purpose: "The 'OneDrive for Data' – a single unified SaaS lakehouse for the entire enterprise based on Delta-Parquet format.",
+                features: ["Shortcuts enable zero-copy virtualization of AWS S3 and GCP GCS buckets", "Single copy of data used concurrently by SQL, Spark, and Power BI", "Centralized security and lineage through Microsoft Purview"],
+                whenToUse: "Eliminating siloed data warehouses and unifying cross-cloud enterprise analytics without moving files."
+              },
+              {
+                name: "Fabric Synapse Data Engineering & Data Factory",
+                category: "Data Integration & ETL",
+                docUrl: "https://learn.microsoft.com/en-us/fabric/data-factory/",
+                purpose: "Unified low-code/pro-code ETL orchestrator and serverless Spark runtime within the Fabric SaaS environment.",
+                features: ["200+ native connectors for cloud, SaaS, and on-premises sources", "Instant Spark pool availability with sub-second initialization", "Fast Copy data integration handling multi-terabyte ingestion jobs"],
+                whenToUse: "Modernizing SSIS packages, rapid data pipeline buildouts, and low-friction lakehouse ingestion."
+              },
+              {
+                name: "Power BI Direct Lake Mode",
+                category: "Business Intelligence",
+                docUrl: "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+                purpose: "Next-generation reporting engine that queries OneLake Delta tables directly without data import or DAX duplication.",
+                features: ["Queries millions of rows in sub-seconds with no data refresh latency", "Direct memory-mapped access bypassing relational translation", "Seamless collaborative sharing in Microsoft 365 / Teams"],
+                whenToUse: "Real-time enterprise dashboarding and high-performance reporting over massive lakehouse datasets."
+              }
+            ]
+          },
+          {
+            name: "Azure AI & OpenAI Service",
+            id: "azure-ai",
+            products: [
+              {
+                name: "Azure OpenAI Service",
+                category: "Generative AI",
+                docUrl: "https://learn.microsoft.com/en-us/azure/ai-services/openai/",
+                purpose: "Enterprise-grade deployment of OpenAI models (GPT-4o, o1, Embeddings) with Azure's security, compliance, and private networking.",
+                features: ["Strict enterprise data boundaries: prompts are not used for model training", "Provisioned Throughput Units (PTU) for guaranteed latency & throughput", "Content Safety filtering and enterprise RBAC via Microsoft Entra ID"],
+                whenToUse: "Enterprise ChatGPT assistants, high-volume automated customer workflows, and private enterprise RAG deployments."
+              },
+              {
+                name: "Azure AI Studio & AI Search",
+                category: "Agentic AI & Information Retrieval",
+                docUrl: "https://learn.microsoft.com/en-us/azure/ai-studio/",
+                purpose: "Comprehensive developer hub for designing AI copilots, integrated with Azure AI Search.",
+                features: ["Hybrid Search combining BM25 keyword, dense vector, and semantic reranking", "AI Agent orchestration framework with multi-tool calling", "Continuous safety evaluations and prompt red-teaming"],
+                whenToUse: "State-of-the-art enterprise search engines, internal knowledge base RAG, and multi-agent assistant development."
+              }
+            ]
+          }
+        ]
+      },
+
+      gcp: {
+        id: "gcp",
+        name: "Google Cloud Platform (GCP)",
+        color: "text-blue-500",
+        border: "border-blue-500/30",
+        bgLight: "bg-blue-500/10",
+        tagColor: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+        icon: "cpu",
+        summary: "Data-first hyperscaler renowned for BigQuery serverless data warehousing, native Kubernetes innovations (GKE), and cutting-edge Vertex AI / Gemini multimodal systems.",
+        categories: [
+          {
+            name: "Compute & Core Infrastructure",
+            id: "gcp-compute",
+            products: [
+              {
+                name: "Google Kubernetes Engine (GKE) & Autopilot",
+                category: "Kubernetes Platform",
+                docUrl: "https://cloud.google.com/kubernetes-engine/docs",
+                purpose: "The industry standard managed Kubernetes platform with Autopilot mode managing the entire node infrastructure and security posture.",
+                features: ["GKE Autopilot provisions, optimizes, and auto-scales nodes automatically", "Multi-cluster orchestration and custom TPU/GPU slice scheduling", "Native integration with Google Cloud Service Mesh"],
+                whenToUse: "Modern cloud-native microservices, large-scale distributed AI workloads, and multi-tenant architectures."
+              },
+              {
+                name: "Cloud Run",
+                category: "Serverless Containers",
+                docUrl: "https://cloud.google.com/run/docs",
+                purpose: "Fully managed serverless platform for deploying containerized web apps and event listeners without managing any underlying VM infrastructure.",
+                features: ["Scales from 0 to thousands of instances in seconds", "Direct HTTP/gRPC invocation and Pub/Sub event integration", "GPU support on Cloud Run for lightweight ML inference"],
+                whenToUse: "RESTful microservices, event-driven webhooks, internal dashboards, and scalable web applications."
+              }
+            ]
+          },
+          {
+            name: "Data Analytics & Databases",
+            id: "gcp-data",
+            products: [
+              {
+                name: "Google BigQuery & BigLake",
+                category: "Cloud Data Warehouse",
+                docUrl: "https://cloud.google.com/bigquery/docs",
+                purpose: "Serverless, cost-effective enterprise data warehouse designed to analyze petabytes of data with high-speed SQL and built-in ML.",
+                features: ["Decoupled storage and Dremel query engine with auto-scaling slot architecture", "BigLake extends access controls and query performance to S3 and ADLS", "BigQuery ML: Train and run ML/LLM models directly using standard SQL"],
+                whenToUse: "Massive scale SQL analytics, operational reporting, real-time streaming ingestion, and centralized multi-cloud data lakes."
+              },
+              {
+                name: "AlloyDB for PostgreSQL",
+                category: "Relational Database",
+                docUrl: "https://cloud.google.com/alloydb/docs",
+                purpose: "Fully managed PostgreSQL-compatible database designed for demanding transactional enterprise workloads and analytical queries.",
+                features: ["Up to 4x faster than standard open-source PostgreSQL for transactional workloads", "Integrated columnar engine for up to 100x faster analytical queries", "AlloyDB AI extension for high-performance vector embeddings and search"],
+                whenToUse: "Modernizing legacy Oracle/SQL Server DBs and high-performance transactional applications with real-time vector search."
+              }
+            ]
+          },
+          {
+            name: "AI, ML & Gemini Ecosystem",
+            id: "gcp-vertex",
+            products: [
+              {
+                name: "Vertex AI & Model Garden",
+                category: "Unified AI Platform",
+                docUrl: "https://cloud.google.com/vertex-ai/docs",
+                purpose: "End-to-end enterprise platform to build, customize, and orchestrate ML models and generative AI agents at scale.",
+                features: ["Model Garden provides access to 150+ models (Gemini, Claude, Llama 3, Mistral)", "Vertex AI Search & Conversation for enterprise search/RAG buildouts", "Integrated TPU v5p & Nvidia GPU supercomputing clusters"],
+                whenToUse: "Enterprise GenAI lifecycle management, ground-up ML development, and managed enterprise RAG deployments."
+              },
+              {
+                name: "Gemini 1.5 Pro & Flash",
+                category: "Multimodal Foundation Models",
+                docUrl: "https://ai.google.dev/gemini-api/docs",
+                purpose: "Frontier multimodal foundation models offering native multi-million token context windows across text, code, audio, and video.",
+                features: ["Up to 2M+ token context window for ingesting entire codebases or hours of video", "Native multimodality (processes video, audio, text simultaneously)", "Gemini 1.5 Flash provides ultra-low latency and minimal cost per million tokens"],
+                whenToUse: "Long-document auditing, large-scale codebase migration/refactoring, and multimodal document intelligence."
+              }
+            ]
+          }
+        ]
+      },
+
+      snowflake: {
+        id: "snowflake",
+        name: "Snowflake Data Cloud",
+        color: "text-sky-400",
+        border: "border-sky-400/30",
+        bgLight: "bg-sky-400/10",
+        tagColor: "bg-sky-400/10 text-sky-400 border-sky-400/20",
+        icon: "snowflake",
+        summary: "Pioneer multi-cloud SaaS data platform delivering near-zero maintenance data warehousing, open Apache Iceberg storage, and managed LLM inference via Cortex AI.",
+        categories: [
+          {
+            name: "Data Platform & Storage",
+            id: "sf-platform",
+            products: [
+              {
+                name: "Snowflake Core Data Warehouse",
+                category: "Data Warehouse",
+                docUrl: "https://docs.snowflake.com/en/user-guide-intro",
+                purpose: "Fully managed multi-cloud data warehouse separating compute (Virtual Warehouses) and micro-partitioned columnar storage.",
+                features: ["Multi-cluster shared data architecture with instant auto-scaling", "Zero-copy cloning for creating staging environments without data duplication", "Snowflake Data Marketplace for live data sharing without ETL"],
+                whenToUse: "Enterprise data warehousing, customer-facing data apps, and friction-free cross-departmental data sharing."
+              },
+              {
+                name: "Snowflake Horizon & Iceberg Tables",
+                category: "Governance & Open Lakehouse",
+                docUrl: "https://docs.snowflake.com/en/user-guide/tables-iceberg",
+                purpose: "Unified governance and metadata solution with full read/write support for open Apache Iceberg format tables stored in customer cloud buckets.",
+                features: ["Full engine performance on open Apache Iceberg tables without vendor lock-in", "Automated tag-based data masking and row-access policies", "Cross-cloud lineage and audit trail analysis"],
+                whenToUse: "Enterprises establishing open data lakehouse architectures requiring Snowflake query speeds alongside open-format standards."
+              }
+            ]
+          },
+          {
+            name: "Application Development & Pipelines",
+            id: "sf-dev",
+            products: [
+              {
+                name: "Snowpark & Dynamic Tables",
+                category: "Data Engineering",
+                docUrl: "https://docs.snowflake.com/en/developer-guide/snowpark/index",
+                purpose: "Developer framework for writing Python, Java, and Scala directly inside Snowflake, plus declarative transformation via Dynamic Tables.",
+                features: ["Executes non-SQL code securely within Snowflake's sandbox without client egress", "Dynamic Tables simplify continuous declarative pipeline creation", "Anaconda package repository natively pre-integrated"],
+                whenToUse: "Complex data engineering, Python data frame processing, and data transformations without managing external Spark clusters."
+              },
+              {
+                name: "Streamlit in Snowflake (SiS)",
+                category: "App Development",
+                docUrl: "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit",
+                purpose: "Framework enabling developers to rapidly build and share interactive Python data apps directly inside Snowflake's security perimeter.",
+                features: ["Build full-stack analytical web apps with pure Python", "Native access to Snowflake data governance and session credentials", "One-click deployment and sharing across enterprise users"],
+                whenToUse: "Internal business portals, ML model demo interfaces, and custom data exploration tools."
+              }
+            ]
+          },
+          {
+            name: "AI & Machine Learning",
+            id: "sf-ai",
+            products: [
+              {
+                name: "Snowflake Cortex AI",
+                category: "Generative AI",
+                docUrl: "https://docs.snowflake.com/en/user-guide/snowflake-cortex/llm-functions",
+                purpose: "Fully managed serverless AI service providing instant access to LLMs and AI functions through standard SQL and Python.",
+                features: ["Serverless functions: COMPLETE(), SUMMARIZE(), TRANSLATE(), EXTRACT_ANSWER()", "Cortex Search: Turnkey hybrid vector & keyword search over structured and unstructured docs", "Cortex Analyst: Conversational text-to-SQL for self-service business reporting"],
+                whenToUse: "Adding generative AI and semantic search capabilities to enterprise SQL workloads without managing GPUs."
+              }
+            ]
+          }
+        ]
+      },
+
+      anthropic: {
+        id: "anthropic",
+        name: "Anthropic Ecosystem & Claude",
+        color: "text-amber-600",
+        border: "border-amber-600/30",
+        bgLight: "bg-amber-600/10",
+        tagColor: "bg-amber-600/10 text-amber-600 border-amber-600/20",
+        icon: "sparkles",
+        summary: "AI safety and frontier intelligence research lab producing the market-leading Claude 3 and 3.5 model families with breakthrough reasoning, coding, and agent capabilities.",
+        categories: [
+          {
+            name: "Claude Model Family",
+            id: "anthropic-models",
+            products: [
+              {
+                name: "Claude 3.5 Sonnet & Claude 3 Opus",
+                category: "Frontier Foundation Models",
+                docUrl: "https://docs.anthropic.com/en/docs/about-claude/models",
+                purpose: "State-of-the-art LLMs delivering exceptional reasoning, coding proficiency, visual processing, and nuanced comprehension.",
+                features: ["Claude 3.5 Sonnet leads industry benchmarks in coding and multi-step reasoning", "200K token standard context window", "Advanced vision parsing for diagrams, charts, and architectural schematics"],
+                whenToUse: "Complex software engineering, code refactoring, enterprise architectural synthesis, and deep analytical research."
+              },
+              {
+                name: "Claude 3.5 Haiku",
+                category: "Low-Latency / Edge Models",
+                docUrl: "https://docs.anthropic.com/en/docs/about-claude/models",
+                purpose: "Ultra-fast, cost-efficient model delivering speeds and economics ideal for high-volume customer-facing tasks.",
+                features: ["Matches the performance of previous generation flagship models at a fraction of cost", "Sub-second response generation", "Exceptional structured output (JSON) conformance"],
+                whenToUse: "High-volume customer support chat, real-time data tagging, query categorization, and latency-critical apps."
+              }
+            ]
+          },
+          {
+            name: "API Architecture & Agentic Capabilities",
+            id: "anthropic-capabilities",
+            products: [
+              {
+                name: "Prompt Caching & Batch API",
+                category: "Cost & Latency Optimization",
+                docUrl: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+                purpose: "API mechanisms to reuse context across API calls at a 90% discount and execute non-urgent jobs at 50% discount.",
+                features: ["Prompt Caching reduces input costs by up to 90% and latency by up to 85% for repeated long contexts", "Cache TTL with automatic invalidation on update", "Message Batches API for asynchronous large-scale processing"],
+                whenToUse: "RAG systems with static system instructions, continuous codebase chat, and bulk document analysis."
+              },
+              {
+                name: "Tool Use (Function Calling) & Computer Use",
+                category: "Agent Frameworks",
+                docUrl: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+                purpose: "APIs enabling Claude to interact with external tools, call custom functions, and autonomously navigate graphical OS interfaces.",
+                features: ["Precise JSON schema validation for deterministic function execution", "Computer Use API enables Claude to view desktop screens, move cursor, click, and type", "Multi-turn tool execution orchestration"],
+                whenToUse: "Autonomous AI agents, automated software testing (QA), desktop workflow automation, and external API orchestrations."
+              },
+              {
+                name: "Artifacts & Claude Enterprise",
+                category: "UI & Workspace Architecture",
+                docUrl: "https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+                purpose: "Interactive collaborative environment for previewing code, diagrams, and HTML in real time, backed by enterprise-grade security.",
+                features: ["Dedicated workspace side-panel rendering React apps, SVGs, Markdown, and diagrams live", "500K context windows for Claude Enterprise with GitHub repository sync", "SOC 2 Type II compliance with zero customer data training policies"],
+                whenToUse: "Pair programming, rapid UI/component prototyping, and cross-team generative collaborative workspaces."
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // --- STATE MANAGEMENT ---
+    let activeProvider = "aws";
+    let activeFilter = "";
+
+    // --- DOM REFS ---
+    const providerNav = document.getElementById("provider-nav");
+    const categoryAnchors = document.getElementById("category-anchors");
+    const productsContainer = document.getElementById("products-container");
+    const providerBanner = document.getElementById("provider-banner");
+    const globalSearch = document.getElementById("global-search");
+    const clearSearch = document.getElementById("clear-search");
+    const noResults = document.getElementById("no-results");
+    const productCountBadge = document.getElementById("product-count-badge");
+    const searchFeedback = document.getElementById("search-feedback");
+    const searchFeedbackText = document.getElementById("search-feedback-text");
+    const resetFilterBtn = document.getElementById("reset-filter-btn");
+
+    function init() {
+      setupTheme();
+      renderSidebarNav();
+      renderActiveProvider();
+      setupEventListeners();
+      lucide.createIcons();
+    }
+
+    function setupTheme() {
+      const themeBtn = document.getElementById("theme-toggle");
+      themeBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        lucide.createIcons();
+      });
+    }
+
+    function renderSidebarNav() {
+      providerNav.innerHTML = "";
+      Object.keys(DATA).forEach((key) => {
+        const prov = DATA[key];
+        const isActive = key === activeProvider && !activeFilter;
+        
+        const btn = document.createElement("button");
+        btn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+          isActive 
+            ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20" 
+            : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="${prov.icon}" class="w-4 h-4"></i>
+            <span>${prov.name.split(" ")[0]}</span>
+          </div>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-indigo-700 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-500'} font-mono">
+            ${prov.categories.reduce((acc, cat) => acc + cat.products.length, 0)}
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          activeProvider = key;
+          activeFilter = "";
+          globalSearch.value = "";
+          clearSearch.classList.add("hidden");
+          searchFeedback.classList.add("hidden");
+          renderSidebarNav();
+          renderActiveProvider();
+          closeMobileMenu();
+        });
+        providerNav.appendChild(btn);
+      });
+    }
+
+    function renderCategoryAnchors(categories) {
+      categoryAnchors.innerHTML = "";
+      categories.forEach((cat) => {
+        const link = document.createElement("a");
+        link.href = `#${cat.id}`;
+        link.className = "block pl-3 py-1 text-xs text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 border-l-2 border-transparent hover:border-indigo-600 dark:hover:border-indigo-400 transition-all";
+        link.textContent = cat.name;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(cat.id);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          closeMobileMenu();
+        });
+        categoryAnchors.appendChild(link);
+      });
+    }
+
+    function renderActiveProvider() {
+      const prov = DATA[activeProvider];
+
+      providerBanner.className = `mb-8 p-6 rounded-2xl border ${prov.border} ${prov.bgLight} backdrop-blur-sm transition-all`;
+      providerBanner.innerHTML = `
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-white/60 dark:bg-black/40 text-gray-800 dark:text-gray-200 border border-gray-200/50 dark:border-gray-700/50">Provider Architecture</span>
+            <span class="text-xs font-mono font-medium text-gray-500">${prov.categories.length} Core Domains</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">${prov.name}</h2>
+          <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${prov.summary}</p>
+        </div>
+      `;
+
+      renderCategoryAnchors(prov.categories);
+
+      productsContainer.innerHTML = "";
+      let totalProductsCount = 0;
+
+      prov.categories.forEach((cat) => {
+        totalProductsCount += cat.products.length;
+        const catSection = document.createElement("section");
+        catSection.id = cat.id;
+        catSection.className = "scroll-mt-24 space-y-4";
+
+        catSection.innerHTML = `
+          <div class="flex items-center gap-3 border-b border-gray-200 dark:border-darkBorder pb-2">
+            <h3 class="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              ${cat.name}
+            </h3>
+            <span class="text-[11px] text-gray-400 font-mono">(${cat.products.length})</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cat.products.map(prod => createProductCardHTML(prod, prov)).join('')}
+          </div>
+        `;
+        productsContainer.appendChild(catSection);
+      });
+
+      productCountBadge.textContent = `Displaying: ${totalProductsCount} Products`;
+      noResults.classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    function createProductCardHTML(prod, provider) {
+      return `
+        <div class="bg-white dark:bg-darkCard border border-gray-200/80 dark:border-darkBorder rounded-2xl p-5 hover:shadow-xl hover:border-indigo-500/40 dark:hover:border-indigo-500/30 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <div>
+                <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md ${provider.tagColor} border mb-1.5">
+                  ${prod.category}
+                </span>
+                <h4 class="text-base font-extrabold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  ${prod.name}
+                </h4>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed font-normal">
+              ${prod.purpose}
+            </p>
+
+            <div class="mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 block mb-1.5">Architectural USPs</span>
+              <ul class="space-y-1.5">
+                ${prod.features.map(f => `
+                  <li class="text-xs text-gray-700 dark:text-gray-300 flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span class="leading-tight">${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-3.5 border-t border-gray-100 dark:border-gray-800/80 mt-2 bg-gray-50/50 dark:bg-gray-900/30 -mx-5 -mb-5 p-4 rounded-b-2xl flex flex-col justify-between gap-2.5">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">When to choose</span>
+              <p class="text-xs text-gray-600 dark:text-gray-400 leading-snug">
+                ${prod.whenToUse}
+              </p>
+            </div>
+            
+            <div class="pt-2 border-t border-gray-200/50 dark:border-gray-800/50 flex justify-end">
+              <a href="${prod.docUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-1 rounded-lg border border-indigo-200/60 dark:border-indigo-800/60 transition-all hover:scale-[1.02]">
+                <span>Official Docs</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSearch(query) {
+      activeFilter = query.trim().toLowerCase();
+      
+      if (!activeFilter) {
+        clearSearch.classList.add("hidden");
+        searchFeedback.classList.add("hidden");
+        renderSidebarNav();
+        renderActiveProvider();
+        return;
+      }
+
+      clearSearch.classList.remove("hidden");
+      searchFeedback.classList.remove("hidden");
+      searchFeedbackText.innerHTML = `Showing results matching <strong>"${escapeHTML(query)}"</strong> across all cloud platforms`;
+
+      let matchedCount = 0;
+      productsContainer.innerHTML = "";
+      categoryAnchors.innerHTML = "";
+
+      providerBanner.className = "mb-8 p-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 backdrop-blur-sm";
+      providerBanner.innerHTML = `
+        <div>
+          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-indigo-600 text-white">Global Search Mode</span>
+          <h2 class="text-xl font-black tracking-tight text-gray-900 dark:text-white mt-1">Cross-Platform Results</h2>
+          <p class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">Matching components across AWS, Databricks, Azure, GCP, Snowflake, and Anthropic.</p>
+        </div>
+      `;
+
+      Object.keys(DATA).forEach((provKey) => {
+        const prov = DATA[provKey];
+        const matchingProducts = [];
+
+        prov.categories.forEach((cat) => {
+          cat.products.forEach((prod) => {
+            const haystack = `${prod.name} ${prod.category} ${prod.purpose} ${prod.features.join(' ')} ${prod.whenToUse} ${prov.name}`.toLowerCase();
+            if (haystack.includes(activeFilter)) {
+              matchingProducts.push(prod);
+            }
+          });
+        });
+
+        if (matchingProducts.length > 0) {
+          matchedCount += matchingProducts.length;
+
+          const provSection = document.createElement("section");
+          provSection.className = "space-y-4";
+          provSection.innerHTML = `
+            <div class="flex items-center gap-2 border-b border-gray-200 dark:border-darkBorder pb-2">
+              <i data-lucide="${prov.icon}" class="w-4 h-4 ${prov.color}"></i>
+              <h3 class="text-base font-extrabold text-gray-900 dark:text-white">${prov.name}</h3>
+              <span class="text-xs text-gray-400 font-mono">(${matchingProducts.length} matches)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${matchingProducts.map(prod => createProductCardHTML(prod, prov)).join('')}
+            </div>
+          `;
+          productsContainer.appendChild(provSection);
+        }
+      });
+
+      productCountBadge.textContent = `Matches: ${matchedCount}`;
+
+      if (matchedCount === 0) {
+        noResults.classList.remove("hidden");
+      } else {
+        noResults.classList.add("hidden");
+      }
+
+      lucide.createIcons();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    function setupEventListeners() {
+      globalSearch.addEventListener("input", (e) => {
+        handleSearch(e.target.value);
+      });
+
+      clearSearch.addEventListener("click", () => {
+        globalSearch.value = "";
+        handleSearch("");
+        globalSearch.focus();
+      });
+
+      resetFilterBtn.addEventListener("click", () => {
+        globalSearch.value = "";
+        handleSearch("");
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== globalSearch) {
+          e.preventDefault();
+          globalSearch.focus();
+        }
+      });
+
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+
+      function openMobileMenu() {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      }
+
+      function closeMobileMenu() {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+
+      mobileBtn.addEventListener("click", openMobileMenu);
+      backdrop.addEventListener("click", closeMobileMenu);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("sidebar").classList.add("-translate-x-full");
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
